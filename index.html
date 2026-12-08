@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NKUST CFMAR 重製首頁 | RWD 響應式網頁設計</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #00a896;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .nav-btn {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* 主視覺 */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--accent) 100%);
+      color: #fff;
+      padding: 76px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.8vw, 2.8rem);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      opacity: 0.94;
+      margin-bottom: 28px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 10px;
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 10px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .hero-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    /* 區塊通用 */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    /* 特色/服務卡片 */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #e6f0fa;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* 最新公告 */
+    .news-list {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .news-item {
+      display: flex;
+      gap: 16px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .news-item:last-child {
+      border-bottom: none;
+    }
+
+    .news-date {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    /* 聯絡資訊與頁尾 */
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    footer {
+      background: var(--primary-dark);
+      color: rgba(255, 255, 255, 0.85);
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 0.9rem;
+    }
+
+    /* 手機與平板 RWD */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .cards-3,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 20px;
+        gap: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      nav.open {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        padding: 52px 0;
+      }
+
+      .news-item {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-badge">NKUST</span>
+        <span>CFMAR 重製首頁</span>
+      </a>
+      <button class="menu-toggle" id="menuBtn" aria-label="切換選單">☰</button>
+      <nav id="navMenu">
+        <a href="#about">關於中心</a>
+        <a href="#services">核心方向</a>
+        <a href="#news">最新公告</a>
+        <a href="#contact" class="nav-btn">聯絡資訊</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>智慧海洋與產業應用<br />現代化首頁重製設計</h1>
+          <p>
+            本頁為重新設計的單頁 RWD 示範首頁，整合清晰導覽、重點資訊卡片與跨裝置自適應排版，方便在桌機、平板與手機上快速瀏覽。
+          </p>
+          <div class="btn-group">
+            <a href="#services" class="btn-primary">查看核心方向</a>
+            <a href="#contact" class="btn-secondary">聯絡我們</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <h2>首頁設計重點</h2>
+          <ul>
+            <li>• 單頁結構完整，導覽快速直覺</li>
+            <li>• 支援桌機與手機 RWD 自動排版</li>
+            <li>• 色彩對比清楚，資訊層級分明</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">關於網站重製</h2>
+        <p class="section-sub">針對原網站資訊分散的問題，重新整理視覺層級與行動裝置閱讀體驗。</p>
+        <div class="card">
+          <h3>資訊架構優化</h3>
+          <p>
+            將原本分散在首頁的重點項目收斂為「核心方向」、「最新公告」與「聯絡資訊」三大區塊，搭配固定頂部導覽列，讓訪客不需要來回猜測連結位置，也能在手機上順暢閱讀。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">核心方向</h2>
+        <p class="section-sub">以卡片模組呈現主要業務與研究重點，隨螢幕寬度自動切換欄數。</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="card-tag">方向 01</span>
+            <h3>實務與技術整合</h3>
+            <p>整合跨領域資源與實務應用，提供清楚可查詢的專案與服務資訊。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">方向 02</span>
+            <h3>產學合作與交流</h3>
+            <p>串聯校內外團隊與產業需求，促進技術移轉、活動推廣與合作對接。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">方向 03</span>
+            <h3>數位資訊服務</h3>
+            <p>透過直覺網頁介面呈現公告、說明文件與聯絡管道，提升查詢效率。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="container">
+        <h2 class="section-title">最新公告</h2>
+        <p class="section-sub">重要消息與活動資訊集中呈現，方便快速掌握。</p>
+        <div class="news-list">
+          <div class="news-item">
+            <span class="news-date">2026-12-08</span>
+            <span>首頁介面重製與 RWD 響應式版面完成測試，支援多尺寸螢幕瀏覽。</span>
+          </div>
+          <div class="news-item">
+            <span class="news-date">2026-12-01</span>
+            <span>更新中心簡介與核心服務分類，強化行動版選單操作體驗。</span>
+          </div>
+          <div class="news-item">
+            <span class="news-date">2026-11-20</span>
+            <span>開放各單位與同學查詢最新活動與相關聯絡窗口資訊。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">聯絡資訊</h2>
+        <p class="section-sub">可依實際需求替換為正確的單位地址、電話與信箱。</p>
+        <div class="contact-box">
+          <div>
+            <h3>地點位置</h3>
+            <p>國立高雄科技大學（可填寫實際校區與館舍）</p>
+          </div>
+          <div>
+            <h3>聯絡電話</h3>
+            <p>（07）000-0000 轉分機 0000</p>
+          </div>
+          <div>
+            <h3>電子信箱</h3>
+            <p>contact@example.edu.tw</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 NKUST CFMAR 首頁重製作業展示 | HTML5 + CSS3 RWD</p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navMenu = document.getElementById("navMenu");
+
+    menuBtn.addEventListener("click", () => {
+      navMenu.classList.toggle("open");
+    });
+
+    navMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("open");
+      });
+    });
+  </script>
+</body>
+</html>
