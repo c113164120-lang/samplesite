@@ -1,1211 +1,212 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>海洋事務研究中心｜NKUST CFMAR</title>
+  <style>
+    :root {
+      --bg-sky: #dff2fb;
+      --bg-band: #9ccbe7;
+      --navy: #0e4d82;
+      --sea: #1c77b3;
+      --ink: #1b3146;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", sans-serif;
+      color: var(--ink);
+      background: var(--bg-sky);
+      overflow-x: hidden;
+    }
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid #d7e8f2;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 10px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .topbar img { height: 42px; display: block; }
+    .nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
+    .nav a { color: var(--ink); text-decoration: none; padding: 6px 10px; border-radius: 999px; }
+    .nav a:hover { background: var(--bg-sky); color: var(--navy); }
 
+    /* 參考圖風格：大圓弧主視覺 + 側邊膠囊 */
+    .hero {
+      max-width: 1180px; margin: 22px auto 0; padding: 0 18px;
+      display: grid; grid-template-columns: 1fr 76px; gap: 14px; align-items: center;
+    }
+    .hero-frame {
+      position: relative; aspect-ratio: 16 / 9; border-radius: 36px; overflow: hidden;
+      background: #0b3c66; box-shadow: 0 16px 40px rgba(14,77,130,.16);
+      border: 6px solid #fff;
+    }
+    .hero-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .hero-caption {
+      position: absolute; left: 22px; bottom: 20px; background: rgba(255,255,255,.92);
+      color: var(--navy); padding: 10px 16px; border-radius: 18px; font-weight: 800; font-size: 15px;
+    }
+    .side-pills { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    .side-pills a {
+      writing-mode: vertical-rl; text-decoration: none; font-size: 12px; font-weight: 700;
+      background: #fff; color: var(--navy); padding: 12px 6px; border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(14,77,130,.12);
+    }
 
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-<meta name="viewport" content="initial-scale=1.0, user-scalable=1, minimum-scale=1.0, maximum-scale=3.0">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+    /* 參考圖風格：膠囊分頁列 */
+    .tab-strip {
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+      margin: 24px auto 12px; padding: 0 18px;
+    }
+    .tab-strip a {
+      text-decoration: none; background: #fff; color: var(--sea); font-weight: 700; font-size: 14px;
+      padding: 8px 18px; border-radius: 999px; border: 1px solid #b9dcf0;
+    }
+    .tab-strip a.primary { background: var(--sea); color: #fff; border-color: var(--sea); }
 
+    /* 參考圖風格：藍帶三欄圓角卡片 */
+    .band {
+      background: var(--bg-band); margin-top: 24px; padding: 42px 18px 20px;
+    }
+    .band-title { text-align: center; color: #fff; font-size: 28px; font-weight: 900; margin: 0 0 24px; }
+    .cards-3 {
+      max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    }
+    .card {
+      background: var(--card); border-radius: 22px; overflow: hidden; box-shadow: 0 10px 26px rgba(14,77,130,.12);
+    }
+    .card .thumb { height: 185px; background-size: cover; background-position: center; }
+    .card .body { padding: 14px 16px 18px; }
+    .card .meta { font-size: 12px; color: var(--sea); font-weight: 700; }
+    .card h3 { margin: 4px 0 0; font-size: 18px; color: var(--navy); }
 
-<meta property="og:image"  content="https://cfmar.nkust.edu.tw/var/file/51/1051/msys_1051_4681104_13592.png" />
+    .wave { display: block; width: 100%; height: 64px; margin-top: 28px; }
 
-<title>海洋事務研究中心中心網站 </title>
+    /* 參考圖風格：雙影片故事列 */
+    .stories { max-width: 1120px; margin: 36px auto; padding: 0 18px; display: grid; gap: 24px; }
+    .story {
+      background: #fff; border-radius: 28px; padding: 20px;
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 22px; align-items: center;
+      box-shadow: 0 10px 26px rgba(14,77,130,.08);
+    }
+    .story iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 18px; }
 
-<link rel="shortcut icon" href="/var/file/51/1051/msys_1051_4681104_13592.png" type="image/x-icon" />
-<link rel="icon" href="/var/file/51/1051/msys_1051_4681104_13592.png" type="image/x-icon" />
-<link rel="bookmark" href="/var/file/51/1051/msys_1051_4681104_13592.png" type="image/x-icon" />
+    /* 參考圖風格：底部深海預約/聯絡橫幅 */
+    .cta-band {
+      background: linear-gradient(180deg, #74b4dc 0%, var(--navy) 100%);
+      color: #fff; padding: 42px 18px; margin-top: 36px;
+    }
+    .cta-inner {
+      max-width: 980px; margin: 0 auto; background: #fff; color: var(--ink);
+      border-radius: 999px; padding: 22px 32px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .cta-inner strong { font-size: 22px; color: var(--navy); display: block; }
 
-<link rel="apple-touch-icon-precomposed" href="/var/file/51/1051/msys_1051_4681104_13592.png">
-<link rel="apple-touch-icon" href="/var/file/51/1051/msys_1051_4681104_13592.png">
+    footer { background: #09355c; color: #d8ecf8; padding: 26px 18px; font-size: 14px; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
-<link rel="stylesheet" href="/var/file/51/1051/mobilestyle/combine-zh-tw.css?t=94380577ca" type="text/css" />
-<style>@media (min-width: 481px) {.row_0 .col_01 { width: 0%;}.row_0 .col_02 { width: 100%;}.row_0 .col_03 { width: 0%;}}</style>
-
-<script language="javascript"><!--
- var isHome = true 
- --></script>
-<script language="javascript"><!--
- var isExpanMenu = false 
- --></script>
-<script type="text/javascript" src="/var/file/js/combine_fr_3b07e0c74c.js" ></script>
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .side-pills { flex-direction: row; }
+      .side-pills a { writing-mode: horizontal-tb; }
+      .cards-3, .story { grid-template-columns: 1fr; }
+      .cta-inner { border-radius: 24px; }
+    }
+  </style>
 </head>
- 
-<body class="page_mobilehome  ">
-
-<div class="wrap">
-
-
-<a href="#start-C" class="focusable" title="跳到主要內容區">跳到主要內容區</a>
-
-
-<div class="fpbgvideo"></div>
-<div class="minner">
-
-<div id="Dyn_head">
-<noscript>部分內容需使用支援JavaScript之瀏覽器才能正常操作</noscript>
-<div class="header">
-	<div class="minner container">
-
-
-
-
-
-
-
-	
-<div class="selfhead">
-		<div class="meditor">
-	
-      
-         
-			<div class="header-container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 15px 10px; gap: 10px;">
-<div class="logo-box" style="flex: 0 1 auto; max-width: 374px; width: 100%;"><a href="https://cfmar.nkust.edu.tw/" style="display: block;"><img alt="Logo" src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/910595394.png" style="width: 100%; height: auto; display: block; border: 0;" /> </a></div>
-
-<div class="lang-box" style="flex: 0 0 auto; margin-left: auto;"><a href="https://cfmar-nkust-edu-tw.translate.goog/?_x_tr_sl=zh-TW&amp;_x_tr_tl=en&amp;_x_tr_hl=zh-TW&amp;_x_tr_pto=wapp" style="text-decoration: none; color: #444; font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 500; display: flex; align-items: center; border: 1px solid #d1d1d1; padding: 6px 12px; border-radius: 20px; background: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.05); white-space: nowrap;"><svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="margin-right: 6px; color: #005bac;" viewbox="0 0 24 24" width="16"> <circle cx="12" cy="12" r="10"></circle> <line x1="2" x2="22" y1="12" y2="12"></line> <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path> </svg> English </a></div>
-</div>
-
-<p>
-				
-				
-
-
-
-   
-<div class="headnavcust">
-	<div class="mnavbar mn-collapse">
-		<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".hd-default" aria-expanded="false">
-			<span class="glyphicons show_lines">漢堡鈕選單</span>
-		</button>
-		<div class="nav-toggle collapse navbar-collapse iosScrollToggle hd-default">
-			<div class="hdmenu">
-				<ul class="nav navbar-nav" id="abb7f847d057609de8b312159e5a89c22_MenuTop_default">
-				
-					<li  class="hidecss"  id="Hln_6735" ><a  href="/app/index.php" title="原頁面開啟">首頁</a></li>
-				
-					<li   id="Hln_7227" ><a  href="/p/403-1051-1940.php?Lang=zh-tw" title="原頁面開啟">最新消息</a></li>
-				
-					<li  class="dropdown"  id="Hln_6740" class="dropdown" ><a role="button" aria-expanded="false" class="dropdown-toggle"  href="/p/412-1051-10707.php?Lang=zh-tw" title="原頁面開啟">關於中心</a><ul class="dropdown-menu"><li  id="Hln_6780"><a href="/p/403-1051-1904.php?Lang=zh-tw" title="原頁面開啟">中心公告</a></li><li  id="Hln_6748"><a href="/p/404-1051-92799.php?Lang=zh-tw" title="原頁面開啟">中心簡介</a></li><li  id="Hln_6750"><a href="/p/404-1051-93460.php?Lang=zh-tw" title="原頁面開啟">發展領域</a></li><li  id="Hln_6752"><a href="/p/404-1051-93170.php?Lang=zh-tw" title="原頁面開啟">研究團隊</a></li><li  id="Hln_6753"><a href="/p/404-1051-93171.php?Lang=zh-tw" title="原頁面開啟">行政營運團隊</a></li></ul></li>
-				
-					<li  class="dropdown"  id="Hln_6742" class="dropdown" ><a role="button" aria-expanded="false" class="dropdown-toggle"  href="javascript:void(0);" onclick="return false;" title=''>研討會與活動</a><ul class="dropdown-menu"><li  id="Hln_7033"><a href="/p/412-1051-10746.php?Lang=zh-tw" title="原頁面開啟">研討會資訊</a></li><li  id="Hln_7035"><a href="/p/403-1051-1905.php?Lang=zh-tw" title="原頁面開啟">活動資訊</a></li><li  id="Hln_7036"><a href="/p/403-1051-2061.php?Lang=zh-tw" title="原頁面開啟">活動花絮</a></li></ul></li>
-				
-					<li   id="Hln_6747" ><a  href="/p/403-1051-1910.php?Lang=zh-tw" title="原頁面開啟">下載專區</a></li>
-				
-					<li   id="Hln_6743" ><a  href="/p/423-1051-1779.php?Lang=zh-tw" title="原頁面開啟">聯絡我們</a></li>
-				
-        		
-				</ul>
-			</div>
-		</div>
-	</div>
-</div>
-
-<script>
-$(document).ready(function(){
-	$(".mnavbar .navbar-toggle").click(function(){
-		$(this).toggleClass("open");
-		var ariaExpanded = $(this).attr('aria-expanded');
-		$(this).attr('aria-expanded',ariaExpanded !== 'true');
-	});
-   $(".mycollapse .navbar-toggle").click(function(){
-      $(this).toggleClass("open");
-      var ariaExpanded = $(this).attr('aria-expanded');
-      $(this).attr('aria-expanded',ariaExpanded !== 'true');
-   });
-   $('.iosScrollToggle').on('shown.bs.collapse', function () {
-		var togglePos = $(this).css('position');
-      if(togglePos !== 'static'){
-          ModalHelper.afterOpen();
-      }
-    });
-
-    $('.iosScrollToggle').on('hide.bs.collapse', function () {
-		var togglePos = $(this).css('position');
-      if(togglePos !== 'static'){
-			ModalHelper.beforeClose();
-      }
-    });
-	
-});
-</script>
-
-
-
-	
-
-<script language="javascript">
-
-	tabSwitch("abb7f847d057609de8b312159e5a89c22_MenuTop_default");
-
-
-</script>
-
-         
-         </p>
-      
-      
-   
-
-
-
-
-
-
-	
-	</div>
-</div>
-
-
-
-
-	</div>
-</div>
-<script language="javascript">
-
-	tabSwitch("abb7f847d057609de8b312159e5a89c22_MenuTop");
-
-
-
-if(typeof(_LoginHln)=='undefined') var _LoginHln = new hashUtil();
-
-if(typeof(_LogoutHln)=='undefined') var _LogoutHln = new hashUtil();
-
-if(typeof(_HomeHln)=='undefined') var _HomeHln = new hashUtil();
-
-if(typeof(_InternalHln)=='undefined') var _InternalHln = new hashUtil();
-_InternalHln.put("6735","Hln_"+"6735");
-
-
-$(document).ready(function(){
-   if(typeof(loginStat)=='undefined') {
-   	if(popChkLogin()) loginStat="login";
-   	else loginStat="logout";
-	}
-	dealHln(isHome,loginStat,$('div.hdmenu'));
-
-	
-	
-});
-
-var firstWidth = window.innerWidth;
-function mobilehead_widthChangeCb() {
-if((firstWidth>=1024 && window.innerWidth<1024) || (firstWidth<1024 && window.innerWidth>=1024))  location.reload();
-if(window.innerWidth <1024) {
-setTimeout(()=>{
-   function mobileheadCloseMenu(p_el) {
-      $(".hdmenu .dropdown.open").each(function(){
-         $(this).removeClass("open");
-         $(this).children("a[aria-expanded]").attr("aria-expanded","false");
-      });
-      var currentDiv = p_el.closest('.mycollapse') || p_el.closest('.mnavbar');
-      if (!currentDiv) return;
-      var button = currentDiv.getElementsByClassName('navbar-toggle');
-      var $lastBtn = null;
-      for (var j = 0; j < button.length; j++) {
-         var $btn = $(button[j]);
-         if ($btn.attr('aria-expanded') === 'true') {
-            $btn.attr('aria-expanded','false').removeClass("open");
-            if ($btn.attr('data-target')) {
-               var $panel = $($btn.attr('data-target'));
-               if ($panel.length) $panel.collapse('hide');
-            }
-            $lastBtn = $btn;
-         }
-      }
-      if ($lastBtn) setTimeout(function(){ $lastBtn.focus(); }, 50);
-   }
-   var div = document.getElementsByClassName('mycollapse');
-   if(div=='undefined' || div.length==0) div = document.getElementsByClassName('mnavbar mn-collapse');
-   if(typeof(div)!='undefined'){
-      for (var i = 0; i < div.length; i++) {
-         var focusableElements = div[i].querySelectorAll('a[href], button, input[type="text"], select, textarea');
-         if (focusableElements.length > 0) {
-            focusableElements[focusableElements.length-1].addEventListener('keydown', function(event) {
-               if (!event.shiftKey && event.key === 'Tab') {
-                  mobileheadCloseMenu(this);
-               }
-            });
-         }
-         var focusableElements = div[i].querySelectorAll('.nav.navbar-nav > li:last-child > a');
-         if (focusableElements.length > 0) {
-            focusableElements[focusableElements.length-1].addEventListener('keydown', function(event) {
-               if (!event.shiftKey && event.key === 'Tab') {
-                  if(this.getAttribute('aria-expanded')==='true') return;
-                  mobileheadCloseMenu(this);
-               }
-            });
-         }
-         var focusableFirst = div[i].querySelectorAll('a[href], button, input[type="text"], select, textarea');
-         if (focusableFirst.length > 0) {
-            focusableFirst[0].addEventListener('keydown', function(event) {
-               if (event.shiftKey && event.key === 'Tab') {
-                  mobileheadCloseMenu(this);
-               }
-            });
-         }
-      }
-   }
-},1000);
-}else{
-	var div = document.getElementsByClassName('mycollapse');
-   if(div=='undefined' || div.length==0) div = document.getElementsByClassName('mnavbar mn-collapse');
-   div = div[0];
-	if(typeof(div)!='undefined'){
-   var focusableElements = div.querySelectorAll('a[href]');
-   focusableElements[focusableElements.length-1].addEventListener('keydown', function(event) {
-      if (event.key === 'Tab') {
-         $(".hdmenu .dropdown").removeClass("open");
-      }
-   });
-	}
-}
-}
-window.addEventListener('resize', mobilehead_widthChangeCb);
-mobilehead_widthChangeCb();
-</script>
-<!-- generated at Thu Dec 03 2026 15:21:38 --></div>
-
-<main id="main-content">
-<div class="main">
-<div class="minner">
-
-	
-	
-<div class="row col1 row_0">
-	<div class="mrow ">
-		
-			
-			
-			
-			 
-		
-			
-			
-			
-			
-				
-        		
-         	
-				<div class="col col_02">
-					<div class="mcol">
-					
-						
-						
-						<div id="Dyn_2_1" class="M22811  ">
-
-<div class="module module-compound">
-		<div class="mouter">
-			
-				
-				
-				<div class="mbox" style="width: 100.00%">
-					<div class="sm_div_compound_a05740055f312734b13e6d577c8c3b30f_23127"></div>
-					<script>$(document).ready(function() {$.hajaxOpenUrl('/app/index.php?Action=mobileloadmod&Type=mobile_rcg_mstr&Nbr=1940','.sm_div_compound_a05740055f312734b13e6d577c8c3b30f_23127','',function(){menuDropAct(0);});})</script>
-				</div>
-			
-		</div>
-	</div>
-
-</div>
-
-					
-						
-						
-						<div id="Dyn_2_2" class="M23847  ">
-
-<div class="module module-um md_style1">
-   <div class="mouter">
-	<header class="mt mthide ">
-	 
-	
-</header>
-
-	<section class="mb">
-		<div class="minner">
-			<div class="meditor">
-			<div class="ms-full-wrapper" id="ms-section-root">
-<div class="ms-flex-layout">
-<div class="ms-video-pane">
-<div class="ms-video-container" id="msFullscreenArea">
-<div class="ms-aspect-ratio-box">
-<p style="text-align: center;"><iframe allow="autoplay; encrypted-media" id="msPlayer" src="https://www.youtube.com/embed/e2Wpd3mLwVQ?enablejsapi=1&amp;autoplay=1&amp;loop=1&amp;playlist=e2Wpd3mLwVQ&amp;controls=0&amp;modestbranding=1&amp;rel=0&amp;mute=1&amp;iv_load_policy=3&amp;disablekb=1" style="pointer-events: none;"></iframe></p>
-
-<p>&nbsp;</p>
-
-<p dir="rtl">&nbsp;</p>
-
-<p>&nbsp;</p>
-
-<div class="ms-start-mask">&nbsp;</div>
-
-<div class="ms-hover-controls"><button class="ms-circle-btn" id="msPlayBtn" onclick="msLogic('play')"><svg id="ms-svg-pause" viewbox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg> <svg id="ms-svg-play" style="display:none" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></button><button class="ms-circle-btn" id="msMuteBtn" onclick="msLogic('mute')"><svg id="ms-svg-mute" viewbox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zM3 9v6h4l5 5V4L7 9H3z"></path></svg> <svg id="ms-svg-unmute" style="display:none" viewbox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"></path></svg></button><button class="ms-circle-btn" onclick="msLogic('full')"><svg viewbox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"></path></svg></button></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<style type="text/css">/* 隔離樣式 ms- */
-.ms-full-wrapper {
-    width: 100%;
-    background: #ffffff;
-    overflow: hidden;
-    font-family: 'Noto Sans TC', sans-serif;
-}
-
-.ms-flex-layout {
-    display: flex;
-    min-height: 80vh;
-    align-items: center; /* 垂直居中 */
-    justify-content: center; /* 水平居中 */
-}
-
-/* 右側影片：無損不裁切關鍵 */
-.ms-video-pane {
-    width: 100%;
-    max-width: 1200px;
-    display: flex;
-    justify-content: center; /* 靠中對齊 */
-    background: #ffffff;
-    padding: 0 20px;
-    box-sizing: border-box;
-}
-
-.ms-video-container {
-    width: 100%;
-    max-width: 100%; /* 確保不超過可用空間 */
-    position: relative;
-}
-
-.ms-aspect-ratio-box {
-    position: relative;
-    width: 100%;
-    /* 核心邏輯：強制比例 16:9，確保內容不裁切且無黑邊 */
-    aspect-ratio: 16 / 9; 
-    background: #000;
-    overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
-}
-
-.ms-aspect-ratio-box iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-}
-
-/* 遮罩 */
-.ms-start-mask {
-    position: absolute;
-    inset: 0;
-    background: #fff;
-    z-index: 5;
-    animation: msFade 1.2s ease-out 1.5s forwards;
-}
-
-@keyframes msFade {
-    to { opacity: 0; visibility: hidden; }
-}
-
-/* 控制列行為 */
-.ms-hover-controls {
-    position: absolute;
-    bottom: 25px;
-    left: 50%;
-    transform: translate(-50%, 15px);
-    display: flex;
-    gap: 15px;
-    z-index: 10;
-    opacity: 0;
-    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-    background: rgba(255,255,255,0.95);
-    padding: 8px 18px;
-    border-radius: 50px;
-    backdrop-filter: blur(10px);
-}
-
-.ms-aspect-ratio-box:hover .ms-hover-controls {
-    opacity: 1;
-    transform: translate(-50%, 0);
-}
-
-/* 全螢幕模式控制列定位 */
-#msFullscreenArea:fullscreen .ms-hover-controls,
-#msFullscreenArea:-webkit-full-screen .ms-hover-controls {
-    top: 30px !important;
-    right: 30px !important;
-    bottom: auto !important;
-    left: auto !important;
-    transform: none !important;
-}
-
-.ms-circle-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    width: 38px;
-    height: 38px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    transition: 0.3s;
-}
-
-.ms-circle-btn:hover { background: rgba(0,74,145,0.1); }
-.ms-circle-btn svg { width: 20px; height: 20px; fill: #333; }
-</style>
-<script>
-(function() {
-    let msPlayer;
-    let isMsPlaying = true;
-    let isMsMuted = true;
-
-    // 引入 YouTube API
-    if (!window.YT) {
-        const tag = document.createElement('script');
-        tag.src = "https://www.youtube.com/iframe_api";
-        document.head.appendChild(tag);
-    }
-
-    window.onYouTubeIframeAPIReady = function() {
-        msPlayer = new YT.Player('msPlayer', {
-            events: {
-                'onReady': (event) => {
-                    event.target.playVideo();
-                }
-            }
-        });
-    };
-
-    window.msLogic = function(action) {
-        if (action === 'play') {
-            if (isMsPlaying) {
-                msPlayer.pauseVideo();
-                document.getElementById('ms-svg-pause').style.display = 'none';
-                document.getElementById('ms-svg-play').style.display = 'block';
-            } else {
-                msPlayer.playVideo();
-                document.getElementById('ms-svg-pause').style.display = 'block';
-                document.getElementById('ms-svg-play').style.display = 'none';
-            }
-            isMsPlaying = !isMsPlaying;
-        } 
-        else if (action === 'mute') {
-            if (isMsMuted) {
-                msPlayer.unMute();
-                document.getElementById('ms-svg-mute').style.display = 'none';
-                document.getElementById('ms-svg-unmute').style.display = 'block';
-            } else {
-                msPlayer.mute();
-                document.getElementById('ms-svg-mute').style.display = 'block';
-                document.getElementById('ms-svg-unmute').style.display = 'none';
-            }
-            isMsMuted = !isMsMuted;
-        } 
-        else if (action === 'full') {
-            const area = document.getElementById('msFullscreenArea');
-            if (!document.fullscreenElement) {
-                if (area.requestFullscreen) area.requestFullscreen();
-                else if (area.webkitRequestFullscreen) area.webkitRequestFullscreen();
-            } else {
-                document.exitFullscreen();
-            }
-        }
-    };
-})();
-</script> 
-			</div>
-		</div>
-	</section>
-	</div>
-</div>
-
-</div>
-
-					
-						
-						
-						<div id="Dyn_2_3" class="M23789  ">
-
-<div class="module module-compound">
-		<div class="mouter">
-			
-				
-				
-				<div class="mbox" style="width: 50.00%">
-					<div class="sm_div_compound_a0aefc5154c5ead0952ddfd7c39ffaf64_22808"></div>
-					<script>$(document).ready(function() {$.hajaxOpenUrl('/app/index.php?Action=mobileloadmod&Type=mobile_sz_mstr&Nbr=534','.sm_div_compound_a0aefc5154c5ead0952ddfd7c39ffaf64_22808','',function(){menuDropAct(0);});})</script>
-				</div>
-			
-				
-				
-				<div class="mbox" style="width: 50.00%">
-					<div class="sm_div_compound_a0aefc5154c5ead0952ddfd7c39ffaf64_23785"></div>
-					<script>$(document).ready(function() {$.hajaxOpenUrl('/app/index.php?Action=mobileloadmod&Type=mobile_sz_mstr&Nbr=609','.sm_div_compound_a0aefc5154c5ead0952ddfd7c39ffaf64_23785','',function(){menuDropAct(0);});})</script>
-				</div>
-			
-		</div>
-	</div>
-
-</div>
-
-					
-						
-						
-						<div id="Dyn_2_4" class="M23828  ">
-
-<div class="module module-um md_style1">
-   <div class="mouter">
-	<header class="mt mthide ">
-	 
-	
-</header>
-
-	<section class="mb">
-		<div class="minner">
-			<div class="meditor">
-			<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet" />
-<style type="text/css">:root {
-            --primary: #004a91;
-            --text-dark: #1a1a1a;
-            --text-gray: #666666;
-            --glass: rgba(255, 255, 255, 0.95);
-            --white: #ffffff;
-        }
-
-        * { box-sizing: border-box; }
-        
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: "Noto Sans TC", sans-serif;
-            background-color: var(--white);
-            color: var(--text-dark);
-            overflow-x: hidden;
-        }
-
-        .gallery-section {
-            display: flex;
-            min-height: 80vh;
-            width: 100vw;
-            align-items: stretch;
-            position: relative;
-            background: var(--white);
-        }
-
-        .gallery-section.reverse { flex-direction: row-reverse; }
-
-        /* 文字區塊：縮窄寬度至 35% */
-        .text-pane {
-            flex: 0 0 35%;
-            padding: 0 5%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            background: var(--white);
-            z-index: 2;
-        }
-
-        .text-pane h2 {
-            font-size: clamp(32px, 3.5vw, 52px);
-            font-weight: 900;
-            line-height: 1.1;
-            color: var(--primary);
-            margin: 0 0 25px 0;
-        }
-
-        .text-pane h2 span {
-            display: block;
-            font-size: 0.55em;
-            color: var(--text-dark);
-            font-weight: 500;
-            margin-bottom: 10px;
-            letter-spacing: 3px;
-        }
-
-        .text-pane p {
-            font-size: 19px;
-            color: var(--text-gray);
-            line-height: 1.8;
-            border-left: 4px solid var(--primary);
-            padding-left: 25px;
-            margin: 0;
-        }
-
-        /* 影片區塊：優化比例與裁切 */
-        .video-pane {
-            flex: 1;
-            position: relative;
-            background: #fff; 
-            overflow: hidden; 
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .video-box {
-            width: 100%;
-            /* 修正：使用 16:9 比例，避免容器變形導致黑邊出現 */
-            aspect-ratio: 16 / 9; 
-            position: relative;
-            overflow: hidden;
-        }
-
-        .video-box iframe {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 100%;
-            height: 100%;
-            /* 修正：裁切率降至 1.05 倍，僅去除邊緣不傷及內容 */
-            transform: translate(-50%, -50%) scale(1.05);
-            border: none;
-            pointer-events: none;
-        }
-
-        /* 啟動遮罩 */
-        .fade-mask {
-            position: absolute;
-            inset: 0;
-            background: #fff;
-            z-index: 10;
-            animation: maskFadeOut 0.8s ease-out 1.2s forwards;
-        }
-
-        @keyframes maskFadeOut {
-            to { opacity: 0; visibility: hidden; }
-        }
-
-        /* 自定義控制列 */
-        .control-bar {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translate(-50%, 20px);
-            display: flex;
-            gap: 15px;
-            background: var(--glass);
-            backdrop-filter: blur(15px);
-            padding: 8px 20px;
-            border-radius: 50px;
-            z-index: 20;
-            opacity: 0;
-            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-        }
-
-        .video-pane:hover .control-bar {
-            opacity: 1;
-            transform: translate(-50%, 0);
-        }
-
-        /* ===== 全螢幕狀態：按鈕移至右上角 ===== */
-        .video-pane:fullscreen .control-bar,
-        .video-pane:-webkit-full-screen .control-bar {
-            top: 30px !important;
-            right: 30px !important;
-            bottom: auto !important;
-            left: auto !important;
-            transform: none !important;
-            opacity: 1;
-        }
-
-        .ctrl-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            color: var(--text-dark);
-            transition: 0.3s;
-        }
-
-        .ctrl-btn:hover { background: var(--primary); color: #fff; }
-        .ctrl-btn svg { width: 22px; height: 22px; fill: currentColor; }
-
-        @media (max-width: 1100px) {
-            .gallery-section, .gallery-section.reverse { flex-direction: column; min-height: auto; }
-            .text-pane { width: 100%; padding: 50px 10%; }
-            .video-pane { width: 100%; }
-            .video-box { aspect-ratio: 16 / 9; }
-        }
-</style>
-<section class="gallery-section">
-<div class="text-pane">
-<h2><span>漁鄉．價值再造</span>挖掘職人精神</h2>
-
-<p>跟著鏡頭跨越港灣，<br />
-挖掘真實的漁村脈動與職人精神。</p>
-</div>
-
-<div class="video-pane" id="wrap1">
-<div class="video-box"><iframe allow="autoplay; encrypted-media" id="vid1" src="https://www.youtube.com/embed/JOFHMxAPk8A?enablejsapi=1&amp;autoplay=1&amp;loop=1&amp;playlist=JOFHMxAPk8A&amp;controls=0&amp;mute=1&amp;rel=0&amp;playsinline=1&amp;modestbranding=1&amp;iv_load_policy=3"></iframe>
-
-<div class="fade-mask">&nbsp;</div>
-</div>
-
-<div class="control-bar"><button class="ctrl-btn" onclick="videoAction('vid1', 'play', this)"><svg id="v1-p-play" style="display:none" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg> <svg id="v1-p-pause" viewbox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></button><button class="ctrl-btn" onclick="videoAction('vid1', 'mute', this)"><svg id="v1-m-off" viewbox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM3 9v6h4l5 5V4L7 9H3z"></path></svg> <svg id="v1-m-on" style="display:none" viewbox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"></path></svg></button><button class="ctrl-btn" onclick="toggleFull('wrap1')"><svg viewbox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"></path></svg></button></div>
-</div>
-</section>
-
-<section class="gallery-section reverse">
-<div class="text-pane">
-<h2><span>產業．創新升級</span>科技引航未來</h2>
-
-<p>以科技為引航，<br />
-開創藍色經濟的嶄新未來。</p>
-</div>
-
-<div class="video-pane" id="wrap2">
-<div class="video-box"><iframe allow="autoplay; encrypted-media" id="vid2" src="https://www.youtube.com/embed/_oPq6mskYrI?enablejsapi=1&amp;autoplay=1&amp;loop=1&amp;playlist=_oPq6mskYrI&amp;controls=0&amp;mute=1&amp;rel=0&amp;playsinline=1&amp;modestbranding=1&amp;iv_load_policy=3"></iframe>
-
-<div class="fade-mask">&nbsp;</div>
-</div>
-
-<div class="control-bar"><button class="ctrl-btn" onclick="videoAction('vid2', 'play', this)"><svg id="v2-p-play" style="display:none" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg> <svg id="v2-p-pause" viewbox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></button><button class="ctrl-btn" onclick="videoAction('vid2', 'mute', this)"><svg id="v2-m-off" viewbox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM3 9v6h4l5 5V4L7 9H3z"></path></svg> <svg id="v2-m-on" style="display:none" viewbox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"></path></svg></button><button class="ctrl-btn" onclick="toggleFull('wrap2')"><svg viewbox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"></path></svg></button></div>
-</div>
-</section>
-<script>
-    const vStatus = { 
-        vid1: { playing: true, muted: true }, 
-        vid2: { playing: true, muted: true } 
-    };
-
-    function videoAction(id, type, btn) {
-        const s = vStatus[id];
-        const iframe = document.getElementById(id).contentWindow;
-        const pre = id === 'vid1' ? 'v1' : 'v2';
-        
-        if(type === 'play') {
-            const cmd = s.playing ? 'pauseVideo' : 'playVideo';
-            iframe.postMessage(JSON.stringify({event:'command', func:cmd, args:''}), '*');
-            s.playing = !s.playing;
-            document.getElementById(pre+'-p-play').style.display = s.playing ? 'none' : 'block';
-            document.getElementById(pre+'-p-pause').style.display = s.playing ? 'block' : 'none';
-        } else {
-            const cmd = s.muted ? 'unMute' : 'mute';
-            iframe.postMessage(JSON.stringify({event:'command', func:cmd, args:''}), '*');
-            s.muted = !s.muted;
-            document.getElementById(pre+'-m-off').style.display = s.muted ? 'block' : 'none';
-            document.getElementById(pre+'-m-on').style.display = s.muted ? 'none' : 'block';
-        }
-    }
-
-    function toggleFull(wid) {
-        const el = document.getElementById(wid);
-        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-            if (el.requestFullscreen) {
-                el.requestFullscreen();
-            } else if (el.webkitRequestFullscreen) {
-                el.webkitRequestFullscreen();
-            }
-        } else {
-            if (document.exitFullscreen) {
-                document.exitFullscreen();
-            } else if (document.webkitExitFullscreen) {
-                document.webkitExitFullscreen();
-            }
-        }
-    }
-</script> 
-			</div>
-		</div>
-	</section>
-	</div>
-</div>
-
-</div>
-
-					
-						
-						
-						<div id="Dyn_2_5" class="M23839  ">
-
-<div class="module module-um md_style1">
-   <div class="mouter">
-	<header class="mt mthide ">
-	 
-	
-</header>
-
-	<section class="mb">
-		<div class="minner">
-			<div class="meditor">
-			<div class="cfmar-full">
-<section class="cfmar-block">
-<div class="cfmar-inner">
-<div class="cfmar-text">
-<div class="art-content"><span class="art-num">01 / Reef</span>
-<div class="art-deco-box blue">&nbsp;</div>
-
-<h2><span style="color:#2c3e50;">珊瑚礁保育</span></h2>
-
-<div class="art-line">&nbsp;</div>
-</div>
-</div>
-
-<div class="cfmar-media from-right mid" style="background-image:url('https://cfmar.nkust.edu.tw/var/file/51/1051/img/2169/470509454.jpg')">&nbsp;</div>
-</div>
-</section>
-
-<section class="cfmar-block alt">
-<div class="cfmar-inner">
-<div class="cfmar-text">
-<div class="art-content"><span class="art-num">02 / Safety</span>
-
-<div class="art-deco-box orange">&nbsp;</div>
-
-<h2><span style="color:#2c3e50;">海域安全教育</span></h2>
-
-<div class="art-line">&nbsp;</div>
-</div>
-</div>
-
-<div class="cfmar-media from-left bottom-mid" style="background-image:url('https://cfmar.nkust.edu.tw/var/file/51/1051/img/2319/377985689.jpg')">&nbsp;</div>
-</div>
-</section>
-
-<section class="cfmar-block">
-<div class="cfmar-inner">
-<div class="cfmar-text">
-<div class="art-content"><span class="art-num">03 / Literacy</span>
-
-<div class="art-deco-box blue">&nbsp;</div>
-
-<h2><span style="color:#2c3e50;">海洋素養教育</span></h2>
-
-<div class="art-line">&nbsp;</div>
-</div>
-</div>
-
-<div class="cfmar-media from-right bottom" style="background-image:url('https://cfmar.nkust.edu.tw/var/file/51/1051/img/2319/IMG_7829.jpg')">&nbsp;</div>
-</div>
-</section>
-</div>
-<style type="text/css">.cfmar-full { width: 100%; margin: 0; padding: 0; }
-
-.cfmar-block { margin: 0; padding: 0; overflow: hidden; background: #fff; }
-.cfmar-block.alt { background: #f8f9fa; }
-
-.cfmar-inner { display: flex; align-items: stretch; }
-.cfmar-block.alt .cfmar-inner { flex-direction: row-reverse; }
-
-/* --- 文字區塊：活潑藝廊排版 --- */
-.cfmar-text {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-}
-
-.art-content {
-  position: relative;
-  z-index: 2;
-  text-align: left;
-}
-
-/* 藝廊標號與標籤 */
-.art-num {
-  font-family: "Arial", sans-serif;
-  font-size: 11px;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  color: #bdc3c7;
-  display: block;
-  margin-bottom: 10px;
-}
-
-/* 裝飾性色塊：增加活潑感但不遮擋文字 */
-.art-deco-box {
-  position: absolute;
-  width: 45px;
-  height: 45px;
-  top: -15px;
-  left: -20px;
-  z-index: -1;
-  transition: all 0.4s ease;
-  opacity: 0.15;
-}
-.art-deco-box.blue { background: #005bac; transform: rotate(-5deg); }
-.art-deco-box.orange { background: #ff7f50; transform: rotate(10deg); }
-
-.cfmar-block:hover .art-deco-box {
-  transform: rotate(0deg) scale(1.3);
-  opacity: 0.25;
-}
-
-/* 標題 */
-.cfmar-text h2 {
-  font-size: 32px;
-  margin: 0;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.cfmar-text h2 a {
-  text-decoration: none;
-  color: #2c3e50 !important;
-  transition: color 0.3s ease;
-}
-
-.cfmar-text h2 a:hover { color: #005bac !important; }
-
-/* 底部裝飾線 */
-.art-line {
-  width: 30px;
-  height: 4px;
-  background: #2c3e50;
-  margin-top: 15px;
-  transition: width 0.3s ease;
-}
-.cfmar-block:hover .art-line { width: 60px; background: #005bac; }
-
-/* --- 圖片區域：完全維持原尺寸與邏輯 --- */
-.cfmar-media {
-  flex: 1;
-  height: 240px; /* 維持原高度 */
-  background-size: cover;
-  background-repeat: no-repeat;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-}
-
-.mid { background-position: center 50%; }
-.bottom-mid { background-position: center 75%; }
-.bottom { background-position: center 95%; }
-
-/* 動畫設定 */
-.from-right { opacity: 0; transform: translateX(120px); transition: all 1s ease; }
-.from-left { opacity: 0; transform: translateX(-120px); transition: all 1s ease; }
-
-@media (max-width: 768px) {
-  .cfmar-inner { flex-direction: column !important; }
-  .cfmar-media { height: 200px; }
-  .cfmar-text { padding: 40px 20px; }
-  .art-content { text-align: center; }
-  .art-line { margin: 15px auto 0; }
-  .art-deco-box { left: 50%; margin-left: -22px; }
-}
-</style>
-<script>
-(function(){
-  const blocks = document.querySelectorAll('.cfmar-block');
-  window.addEventListener('scroll', () => {
-    const windowHeight = window.innerHeight;
-    blocks.forEach(block => {
-      const rect = block.getBoundingClientRect();
-      const media = block.querySelector('.cfmar-media');
-      if (!media) return;
-
-      let progress = 1 - (rect.top / (windowHeight * 1.4));
-      const clamped = Math.max(0, Math.min(1, progress));
-      const isRight = media.classList.contains('from-right');
-      const move = (1 - clamped) * 100;
-
-      const isBottom = rect.bottom < windowHeight * 0.2;
-      if (isBottom) {
-        media.style.transform = 'translateX(0px)';
-        media.style.opacity = 1;
-        return;
-      }
-
-      media.style.opacity = 0.2 + clamped * 0.8;
-      media.style.transform = isRight ? `translateX(${move}px)` : `translateX(${-move}px)`;
-    });
-  });
-})();
-</script> 
-			</div>
-		</div>
-	</section>
-	</div>
-</div>
-
-</div>
-
-					
-					</div>
-				</div> 
-			 
-		
-			
-			
-			
-			 
-		
-	</div>
-</div>
-	
-
-	
-	
-
-	
-	
-
-	
-	
-
-	
-	
-
-</div>
-</div>
-</main>
-
-<div id="Dyn_footer">
-<div class="footer">
-<div class="minner container">
-
-
-
-
-
-
-
-<div class="copyright">
-<div class="meditor">
-	<div class="col-md-4 col-sm-12 " style="padding:10px 0px; width:100%; display: flex; flex-wrap: wrap; align-items: flex-start;">
-<div style="float:left; max-width: 40%; padding: 10px;">
-<p><a href="https://cfmar.nkust.edu.tw/"><img alt="" src="https://b048.nkust.edu.tw/var/file/51/1051/img/910595394.png" style="max-width: 100%; height: auto;" /> </a></p>
-</div>
-
-<div class="col-md-8 col-sm-12 " style="float:left; max-width: 60%; padding: 10px;">
-<p>本網站著作權屬於國立高雄科技大學 海洋事務研究中心<br />
-電話：07-6011000 分機31674<br />
-地址：高雄市楠梓區卓越路2-1號產業創新園區A棟3樓</p>
-</div>
-</div>
-	
-</div>
-</div>
-
-
-
-
-
-</div>
-</div>
-<!-- generated at Thu Dec 03 2026 15:21:38 --></div>
-
-
-</div>
-</div>
-<div class="fpbgvideo"></div>
-
-
-
-<div id="_pop_login" class="mpopdiv">
-	<div class="mpopbg"></div>
-	<div class="mbox">
-	</div>
-	<div id="_pop_login_alert" class="alert alert-success">登入成功</div>
-</div>
-
-
-
-
-<div id="_pop_tips" class="mtips">
-	<div class="mbox">
-	</div>
-</div>
-<div id="_pop_dialog" class="mdialog">
-	<div class="minner">
-		<div class="mcont">
-		</div>
-		<footer class="mdialog-foot">
-        	<button type="submit" class="mbtn mbtn-s">OK</button>
-        	<button type="submit" class="mbtn mbtn-c">Cancel</button>
-		</footer>
-	</div>
-</div>
-
-<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
-	<div class="pswp__bg"></div>
-	<div class="pswp__scroll-wrap">
-		<div class="pswp__container">
-			 <div class="pswp__item"></div>
-			 <div class="pswp__item"></div>
-			 <div class="pswp__item"></div>
-		</div>
-		<div class="pswp__ui pswp__ui--hidden">
-			<div class="pswp__top-bar">
-				<div class="pswp__counter"></div>
-				<button class="pswp__button pswp__button--close" title="Close (Esc)">Close (Esc)</button>
-				<button class="pswp__button pswp__button--share" title="Share">Share</button>
-				<button class="pswp__button pswp__button--fs" title="Toggle fullscreen">Toggle fullscreen</button>
-				<button class="pswp__button pswp__button--zoom" title="Zoom in/out">Zoom in/out</button>
-				<div class="pswp__preloader">
-					<div class="pswp__preloader__icn">
-						<div class="pswp__preloader__cut">
-							<div class="pswp__preloader__donut"></div>
-						</div>
-					</div>
-				</div>
-			</div>
-			<div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
-				<div class="pswp__share-tooltip"></div> 
-			</div>
-			<button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">Previous (arrow left)</button>
-			<button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">Next (arrow right)</button>
-			<div class="pswp__caption">
-				<div class="pswp__caption__center"></div>
-			</div>
-		</div>
-	</div>
-</div>
-
-
-
-<script>
-//登入狀態查詢結果(供前台複用,避免對同一端點重複請求)
-var loginStat;      // "login" / "logout"
-var memberCmClass;  // 會員等級(0=未登入或無等級)
-var memberCmGroup;  // 會員群組(0=未登入或無群組)
-function popChkLogin(){
-	var hasCust= 1;
-	if(!hasCust) return false;
-
-	if(typeof(loginStat)=='undefined') {
-   	var chkstat=0;
-   	var chkUrl='/app/index.php?Action=mobilelogin';
-   	var chkData = {Op:'chklogin'};
-   	var chkObj=$.hajaxReturn(chkUrl,chkData);
-   	chkstat=chkObj.stat;
-   	memberCmClass = chkObj.cm_class ? parseInt(chkObj.cm_class) : 0;
-   	memberCmGroup = chkObj.cm_group ? parseInt(chkObj.cm_group) : 0;
-		if(chkstat) {
-			loginStat="login";
-			return true;
-		}else {
-			loginStat="logout";
-			return false;
-		}
-	}else {
-		if(loginStat=="login") return true;
-		else return false;
-	}
-}
-function popMemLogin(){
-   var hasPop= '';
-   var popcontent=$("#_pop_login .mbox").html();
-   if(popcontent==0||popcontent==null){
-		if(hasPop)	$.hajaxOpenUrl('/app/index.php?Action=mobileloadmod&Type=mobilepoplogin','#_pop_login .mbox','',function(){menuDropAct();});
-		else window.location.href = "/app/index.php?Action=mobilelogin";
-   }
-}
-</script>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="https://cfmar.nkust.edu.tw/"><img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/910595394.png" alt="Logo" /></a>
+      <nav class="nav">
+        <a href="#areas">核心領域</a>
+        <a href="#stories">影像紀實</a>
+        <a href="https://cfmar.nkust.edu.tw/p/403-1051-1940.php?Lang=zh-tw">最新消息</a>
+        <a href="https://cfmar.nkust.edu.tw/p/403-1051-1910.php?Lang=zh-tw">下載專區</a>
+        <a href="#contact">聯絡我們</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-frame">
+      <iframe src="https://www.youtube.com/embed/e2Wpd3mLwVQ?autoplay=1&mute=1&loop=1&playlist=e2Wpd3mLwVQ&controls=0" allow="autoplay; encrypted-media"></iframe>
+      <div class="hero-caption">探索海洋事務 · 永續藍色未來</div>
+    </div>
+    <aside class="side-pills">
+      <a href="#areas">01 保育</a>
+      <a href="#stories">02 影像</a>
+      <a href="#contact">03 聯絡</a>
+    </aside>
+  </section>
+
+  <div class="tab-strip">
+    <a class="primary" href="#areas">核心領域</a>
+    <a href="#stories">漁鄉職人</a>
+    <a href="#stories">科技引航</a>
+    <a href="#contact">中心資訊</a>
+  </div>
+
+  <section class="band" id="areas">
+    <h2 class="band-title">海洋推廣與研究</h2>
+    <div class="cards-3">
+      <article class="card">
+        <div class="thumb" style="background-image:url('https://cfmar.nkust.edu.tw/var/file/51/1051/img/2169/470509454.jpg')"></div>
+        <div class="body"><div class="meta">01 / Reef</div><h3>珊瑚礁保育</h3></div>
+      </article>
+      <article class="card">
+        <div class="thumb" style="background-image:url('https://cfmar.nkust.edu.tw/var/file/51/1051/img/2319/377985689.jpg')"></div>
+        <div class="body"><div class="meta">02 / Safety</div><h3>海域安全教育</h3></div>
+      </article>
+      <article class="card">
+        <div class="thumb" style="background-image:url('https://cfmar.nkust.edu.tw/var/file/51/1051/img/2319/IMG_7829.jpg')"></div>
+        <div class="body"><div class="meta">03 / Literacy</div><h3>海洋素養教育</h3></div>
+      </article>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#dff2fb" d="M0,50 C320,120 620,0 980,65 C1200,105 1340,40 1440,55 L1440,120 L0,120 Z"></path>
+    </svg>
+  </section>
+
+  <section class="stories" id="stories">
+    <div class="story">
+      <div>
+        <div class="meta" style="color:var(--sea);font-weight:700;">漁鄉．價值再造</div>
+        <h3 style="margin:6px 0;color:var(--navy);font-size:24px;">挖掘職人精神</h3>
+        <p style="margin:0;color:#4f6b85;">跟著鏡頭跨越港灣，挖掘真實的漁村脈動與職人精神。</p>
+      </div>
+      <iframe src="https://www.youtube.com/embed/JOFHMxAPk8A?mute=1&controls=1" allow="encrypted-media"></iframe>
+    </div>
+    <div class="story">
+      <div>
+        <div class="meta" style="color:var(--sea);font-weight:700;">產業．創新升級</div>
+        <h3 style="margin:6px 0;color:var(--navy);font-size:24px;">科技引航未來</h3>
+        <p style="margin:0;color:#4f6b85;">以科技為引航，開創藍色經濟的嶄新未來。</p>
+      </div>
+      <iframe src="https://www.youtube.com/embed/_oPq6mskYrI?mute=1&controls=1" allow="encrypted-media"></iframe>
+    </div>
+  </section>
+
+  <section class="cta-band" id="contact">
+    <div class="cta-inner">
+      <div>
+        <span style="font-size:12px;letter-spacing:2px;color:var(--sea);font-weight:700;">CENTER INFO</span>
+        <strong>國立高雄科技大學 海洋事務研究中心</strong>
+      </div>
+      <a href="https://cfmar.nkust.edu.tw/" style="background:var(--navy);color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;">前往官網 →</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>電話：07-6011000 分機31674</div>
+      <div>地址：高雄市楠梓區卓越路2-1號產業創新園區A棟3樓</div>
+    </div>
+  </footer>
 </body>
 </html>
-<!-- generated at Mon Dec 21 2026 16:27:34 -->
