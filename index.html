@@ -1,212 +1,630 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>海洋事務研究中心｜NKUST CFMAR</title>
+  <title>蔚藍海洋探索 — 編輯風格網站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+TC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-sky: #dff2fb;
-      --bg-band: #9ccbe7;
-      --navy: #0e4d82;
-      --sea: #1c77b3;
-      --ink: #1b3146;
-      --card: #ffffff;
+      --bg-paper: #f6f4ef;
+      --bg-card: #ffffff;
+      --ink-deep: #0b2239;
+      --ink-muted: #52657a;
+      --accent-ocean: #1b6ca8;
+      --accent-sand: #c9a66b;
+      --border-hairline: rgba(11, 34, 57, 0.14);
+      --max-w: 1220px;
     }
-    * { box-sizing: border-box; }
-    body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: "Noto Sans TC", sans-serif;
-      color: var(--ink);
-      background: var(--bg-sky);
-      overflow-x: hidden;
+      padding: 0;
     }
-    .topbar {
-      background: #fff;
-      border-bottom: 1px solid #d7e8f2;
-      position: sticky; top: 0; z-index: 20;
-    }
-    .topbar-inner {
-      max-width: 1180px; margin: 0 auto; padding: 10px 18px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    }
-    .topbar img { height: 42px; display: block; }
-    .nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
-    .nav a { color: var(--ink); text-decoration: none; padding: 6px 10px; border-radius: 999px; }
-    .nav a:hover { background: var(--bg-sky); color: var(--navy); }
 
-    /* 參考圖風格：大圓弧主視覺 + 側邊膠囊 */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-deep);
+      font-family: 'Plus Jakarta Sans', 'Noto Serif TC', sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 頂部編輯風導覽列 */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 244, 239, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .masthead-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-deep);
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-ocean);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-deep);
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent-ocean);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* 主視覺：左文右圖 / 非對稱雜誌版面 */
     .hero {
-      max-width: 1180px; margin: 22px auto 0; padding: 0 18px;
-      display: grid; grid-template-columns: 1fr 76px; gap: 14px; align-items: center;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 56px 28px 68px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 48px;
+      align-items: center;
+      border-bottom: 1px solid var(--border-hairline);
     }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-ocean);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+      font-size: clamp(2.6rem, 4.6vw, 4.1rem);
+      line-height: 1.12;
+      font-weight: 600;
+      margin-bottom: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent-ocean);
+    }
+
+    .hero-lead {
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      margin-bottom: 30px;
+      max-width: 48ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink-deep);
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 26px;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-ocean);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      padding: 13px 22px;
+      border: 1px solid var(--ink-deep);
+      color: var(--ink-deep);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      transition: background 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(11, 34, 57, 0.06);
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .meta-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink-deep);
+    }
+
+    .meta-label {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .hero-media {
+      position: relative;
+    }
+
     .hero-frame {
-      position: relative; aspect-ratio: 16 / 9; border-radius: 36px; overflow: hidden;
-      background: #0b3c66; box-shadow: 0 16px 40px rgba(14,77,130,.16);
-      border: 6px solid #fff;
-    }
-    .hero-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .hero-caption {
-      position: absolute; left: 22px; bottom: 20px; background: rgba(255,255,255,.92);
-      color: var(--navy); padding: 10px 16px; border-radius: 18px; font-weight: 800; font-size: 15px;
-    }
-    .side-pills { display: flex; flex-direction: column; gap: 10px; align-items: center; }
-    .side-pills a {
-      writing-mode: vertical-rl; text-decoration: none; font-size: 12px; font-weight: 700;
-      background: #fff; color: var(--navy); padding: 12px 6px; border-radius: 999px;
-      box-shadow: 0 6px 16px rgba(14,77,130,.12);
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: #0d2a45;
+      border: 1px solid var(--border-hairline);
     }
 
-    /* 參考圖風格：膠囊分頁列 */
-    .tab-strip {
-      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
-      margin: 24px auto 12px; padding: 0 18px;
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
-    .tab-strip a {
-      text-decoration: none; background: #fff; color: var(--sea); font-weight: 700; font-size: 14px;
-      padding: 8px 18px; border-radius: 999px; border: 1px solid #b9dcf0;
-    }
-    .tab-strip a.primary { background: var(--sea); color: #fff; border-color: var(--sea); }
 
-    /* 參考圖風格：藍帶三欄圓角卡片 */
-    .band {
-      background: var(--bg-band); margin-top: 24px; padding: 42px 18px 20px;
+    .caption-bar {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
     }
-    .band-title { text-align: center; color: #fff; font-size: 28px; font-weight: 900; margin: 0 0 24px; }
-    .cards-3 {
-      max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
-    }
-    .card {
-      background: var(--card); border-radius: 22px; overflow: hidden; box-shadow: 0 10px 26px rgba(14,77,130,.12);
-    }
-    .card .thumb { height: 185px; background-size: cover; background-position: center; }
-    .card .body { padding: 14px 16px 18px; }
-    .card .meta { font-size: 12px; color: var(--sea); font-weight: 700; }
-    .card h3 { margin: 4px 0 0; font-size: 18px; color: var(--navy); }
 
-    .wave { display: block; width: 100%; height: 64px; margin-top: 28px; }
-
-    /* 參考圖風格：雙影片故事列 */
-    .stories { max-width: 1120px; margin: 36px auto; padding: 0 18px; display: grid; gap: 24px; }
-    .story {
-      background: #fff; border-radius: 28px; padding: 20px;
-      display: grid; grid-template-columns: 1fr 1.2fr; gap: 22px; align-items: center;
-      box-shadow: 0 10px 26px rgba(14,77,130,.08);
+    /* 通用區塊標題 */
+    .section {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 76px 28px;
+      border-bottom: 1px solid var(--border-hairline);
     }
-    .story iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 18px; }
 
-    /* 參考圖風格：底部深海預約/聯絡橫幅 */
-    .cta-band {
-      background: linear-gradient(180deg, #74b4dc 0%, var(--navy) 100%);
-      color: #fff; padding: 42px 18px; margin-top: 36px;
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 42px;
+      flex-wrap: wrap;
     }
-    .cta-inner {
-      max-width: 980px; margin: 0 auto; background: #fff; color: var(--ink);
-      border-radius: 999px; padding: 22px 32px; display: flex; flex-wrap: wrap;
-      align-items: center; justify-content: space-between; gap: 16px;
+
+    .section-head h2 {
+      font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+      font-size: clamp(2rem, 3.2vw, 2.85rem);
+      font-weight: 600;
+      line-height: 1.15;
     }
-    .cta-inner strong { font-size: 22px; color: var(--navy); display: block; }
 
-    footer { background: #09355c; color: #d8ecf8; padding: 26px 18px; font-size: 14px; }
-    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .section-head p {
+      max-width: 44ch;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
 
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; }
-      .side-pills { flex-direction: row; }
-      .side-pills a { writing-mode: horizontal-tb; }
-      .cards-3, .story { grid-template-columns: 1fr; }
-      .cta-inner { border-radius: 24px; }
+    /* 海洋生態專欄卡片 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .article-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(11, 34, 57, 0.08);
+    }
+
+    .card-index {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--accent-sand);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 12px;
+    }
+
+    .article-card h3 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .article-card p {
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .card-foot {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-ocean);
+      font-weight: 600;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 14px;
+    }
+
+    /* 影像與計畫影音區 */
+    .media-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .video-box {
+      background: #07131f;
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+
+    .video-ratio {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+    }
+
+    .video-ratio iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .side-notes {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      padding: 32px;
+    }
+
+    .side-notes h3 {
+      font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+    }
+
+    .side-notes p {
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .note-list {
+      list-style: none;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .note-list li {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .note-list span:first-child {
+      color: var(--ink-muted);
+    }
+
+    .note-list span:last-child {
+      font-weight: 600;
+      color: var(--ink-deep);
+    }
+
+    /* 永續行動宣言引用區 */
+    .manifesto {
+      background: var(--ink-deep);
+      color: #f6f4ef;
+      padding: 84px 28px;
+    }
+
+    .manifesto-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .manifesto blockquote {
+      font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      line-height: 1.45;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .manifesto cite {
+      font-style: normal;
+      font-size: 0.84rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-sand);
+    }
+
+    /* 頁尾 */
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 36px 28px 54px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .media-layout,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 36px;
+      }
+
+      .hero-frame {
+        aspect-ratio: 16 / 10;
+      }
+
+      .nav-links {
+        gap: 16px;
+        font-size: 0.82rem;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="https://cfmar.nkust.edu.tw/"><img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/910595394.png" alt="Logo" /></a>
-      <nav class="nav">
-        <a href="#areas">核心領域</a>
-        <a href="#stories">影像紀實</a>
-        <a href="https://cfmar.nkust.edu.tw/p/403-1051-1940.php?Lang=zh-tw">最新消息</a>
-        <a href="https://cfmar.nkust.edu.tw/p/403-1051-1910.php?Lang=zh-tw">下載專區</a>
-        <a href="#contact">聯絡我們</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="#top" class="brand">
+        <span class="brand-title">OCEAN FOLIO</span>
+        <span class="brand-tag">海洋誌</span>
+      </a>
+      <nav aria-label="主導覽">
+        <ul class="nav-links">
+          <li><a href="#chapters">生態篇章</a></li>
+          <li><a href="#film">影像紀實</a></li>
+          <li><a href="#manifesto">永續承諾</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-frame">
-      <iframe src="https://www.youtube.com/embed/e2Wpd3mLwVQ?autoplay=1&mute=1&loop=1&playlist=e2Wpd3mLwVQ&controls=0" allow="autoplay; encrypted-media"></iframe>
-      <div class="hero-caption">探索海洋事務 · 永續藍色未來</div>
-    </div>
-    <aside class="side-pills">
-      <a href="#areas">01 保育</a>
-      <a href="#stories">02 影像</a>
-      <a href="#contact">03 聯絡</a>
-    </aside>
-  </section>
-
-  <div class="tab-strip">
-    <a class="primary" href="#areas">核心領域</a>
-    <a href="#stories">漁鄉職人</a>
-    <a href="#stories">科技引航</a>
-    <a href="#contact">中心資訊</a>
-  </div>
-
-  <section class="band" id="areas">
-    <h2 class="band-title">海洋推廣與研究</h2>
-    <div class="cards-3">
-      <article class="card">
-        <div class="thumb" style="background-image:url('https://cfmar.nkust.edu.tw/var/file/51/1051/img/2169/470509454.jpg')"></div>
-        <div class="body"><div class="meta">01 / Reef</div><h3>珊瑚礁保育</h3></div>
-      </article>
-      <article class="card">
-        <div class="thumb" style="background-image:url('https://cfmar.nkust.edu.tw/var/file/51/1051/img/2319/377985689.jpg')"></div>
-        <div class="body"><div class="meta">02 / Safety</div><h3>海域安全教育</h3></div>
-      </article>
-      <article class="card">
-        <div class="thumb" style="background-image:url('https://cfmar.nkust.edu.tw/var/file/51/1051/img/2319/IMG_7829.jpg')"></div>
-        <div class="body"><div class="meta">03 / Literacy</div><h3>海洋素養教育</h3></div>
-      </article>
-    </div>
-    <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none">
-      <path fill="#dff2fb" d="M0,50 C320,120 620,0 980,65 C1200,105 1340,40 1440,55 L1440,120 L0,120 Z"></path>
-    </svg>
-  </section>
-
-  <section class="stories" id="stories">
-    <div class="story">
+  <main id="top">
+    <section class="hero">
       <div>
-        <div class="meta" style="color:var(--sea);font-weight:700;">漁鄉．價值再造</div>
-        <h3 style="margin:6px 0;color:var(--navy);font-size:24px;">挖掘職人精神</h3>
-        <p style="margin:0;color:#4f6b85;">跟著鏡頭跨越港灣，挖掘真實的漁村脈動與職人精神。</p>
+        <span class="eyebrow">Issue 04 · Coastal &amp; Deep Sea</span>
+        <h1>聽見潮汐的呼吸，<br />守護<em>蔚藍邊界</em></h1>
+        <p class="hero-lead">
+          以報刊與策展般的留白節奏，重新梳理台灣近海、珊瑚礁群落與永續漁業的對話。從表層波光到深海冷泉，每一道浪花都記錄著生命的韌性。
+        </p>
+        <div class="hero-actions">
+          <a href="#chapters" class="btn-primary">開始閱讀專題</a>
+          <a href="#film" class="btn-ghost">觀看影像紀實</a>
+        </div>
+        <div class="hero-meta">
+          <div>
+            <div class="meta-num">71%</div>
+            <div class="meta-label">地球表面海洋覆蓋率</div>
+          </div>
+          <div>
+            <div class="meta-num">3,700m</div>
+            <div class="meta-label">平均海深與探索疆界</div>
+          </div>
+          <div>
+            <div class="meta-num">USR</div>
+            <div class="meta-label">在地漁村與永續共學</div>
+          </div>
+        </div>
       </div>
-      <iframe src="https://www.youtube.com/embed/JOFHMxAPk8A?mute=1&controls=1" allow="encrypted-media"></iframe>
-    </div>
-    <div class="story">
-      <div>
-        <div class="meta" style="color:var(--sea);font-weight:700;">產業．創新升級</div>
-        <h3 style="margin:6px 0;color:var(--navy);font-size:24px;">科技引航未來</h3>
-        <p style="margin:0;color:#4f6b85;">以科技為引航，開創藍色經濟的嶄新未來。</p>
-      </div>
-      <iframe src="https://www.youtube.com/embed/_oPq6mskYrI?mute=1&controls=1" allow="encrypted-media"></iframe>
-    </div>
-  </section>
 
-  <section class="cta-band" id="contact">
-    <div class="cta-inner">
-      <div>
-        <span style="font-size:12px;letter-spacing:2px;color:var(--sea);font-weight:700;">CENTER INFO</span>
-        <strong>國立高雄科技大學 海洋事務研究中心</strong>
+      <div class="hero-media">
+        <div class="hero-frame">
+          <img
+            src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"
+            alt="陽光穿透蔚藍海面與粼粼波光"
+          />
+        </div>
+        <div class="caption-bar">
+          <span>FIG 01. SURFACE LIGHT &amp; CURRENT</span>
+          <span>EDITORIAL ARCHIVE</span>
+        </div>
       </div>
-      <a href="https://cfmar.nkust.edu.tw/" style="background:var(--navy);color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;">前往官網 →</a>
+    </section>
+
+    <section id="chapters" class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Curated Chapters</span>
+          <h2>三組海洋觀察</h2>
+        </div>
+        <p>
+          透過清晰格線與低彩度紙感底色，讓數據、田野筆記與海廢議題在同一頁面上被安靜而深刻地閱讀。
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="article-card">
+          <div>
+            <div class="card-index">01 / CORAL REEF</div>
+            <h3>珊瑚礁的體溫計</h3>
+            <p>
+              海洋熱浪讓共生藻流失，卻也促使部分耐熱群落演化出新的生存策略。記錄潮間帶與潛水觀測的第一線變化。
+            </p>
+          </div>
+          <div class="card-foot">生態監測 · 專題報導</div>
+        </article>
+
+        <article class="article-card">
+          <div>
+            <div class="card-index">02 / AQUACULTURE</div>
+            <h3>鄰家好漁與產業升級</h3>
+            <p>
+              結合智慧水質監測、友善養殖與青年人才培育，讓傳統魚塭在兼顧產能與環境承載力之間找到平衡。
+            </p>
+          </div>
+          <div class="card-foot">永續漁業 · 地方實踐</div>
+        </article>
+
+        <article class="article-card">
+          <div>
+            <div class="card-index">03 / PLASTIC CYCLE</div>
+            <h3>從海漂微粒到循環設計</h3>
+            <p>
+              追蹤洋流帶來的廢棄漁網與包裝材料，透過公民淨灘與材料再製，把海岸線的負擔轉化為循環資源。
+            </p>
+          </div>
+          <div class="card-foot">循環經濟 · 行動指南</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="film" class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Field Dispatch</span>
+          <h2>影像與產業視野</h2>
+        </div>
+        <p>
+          整合你附件中的 YouTube 嵌入影片（_oPq6mskYrI），以 16:9 劇院比例呈現養殖升級與人才培育紀實。
+        </p>
+      </div>
+
+      <div class="media-layout">
+        <div class="video-box">
+          <div class="video-ratio">
+            <iframe
+              src="https://www.youtube.com/embed/_oPq6mskYrI?enablejsapi=1&amp;autoplay=1&amp;loop=1&amp;playlist=_oPq6mskYrI&amp;controls=0&amp;mute=1&amp;rel=0&amp;playsinline=1&amp;modestbranding=1&amp;iv_load_policy=3"
+              title="USR-鄰家好漁形塑計畫-養殖產業升級與創新人才培育"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+        <aside class="side-notes">
+          <h3>放映筆記</h3>
+          <p>
+            本區保留原始嵌入參數（靜音自動播放、循環、隱藏控制列），並外接雜誌式邊欄說明，方便直接替換為其他海洋專題影片。
+          </p>
+          <ul class="note-list">
+            <li><span>影片代號</span><span>_oPq6mskYrI</span></li>
+            <li><span>版面比例</span><span>16:9 響應式</span></li>
+            <li><span>視覺調性</span><span>暖紙底 × 深海藍</span></li>
+            <li><span>字體層級</span><span>襯線標題 × 無襯線內文</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <section id="manifesto" class="manifesto">
+    <div class="manifesto-inner">
+      <blockquote>
+        「我們不是向海洋索取資源的過客，而是與潮汐共同書寫未來的同行者。」
+      </blockquote>
+      <cite>Blue Commons Editorial Board</cite>
     </div>
   </section>
 
   <footer>
-    <div class="footer-inner">
-      <div>電話：07-6011000 分機31674</div>
-      <div>地址：高雄市楠梓區卓越路2-1號產業創新園區A棟3樓</div>
-    </div>
+    <div>OCEAN FOLIO · 海洋主題編輯風格網頁範本</div>
+    <div>可直接存為 <code>ocean-editorial.html</code> 以瀏覽器開啟</div>
   </footer>
 </body>
 </html>
+"""
+
+with open("ocean-editorial.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Saved ocean-editorial.html successfully.")
