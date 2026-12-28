@@ -38,9 +38,9 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(21, 87, 153, 0.08);
+      border-bottom: 1px solid rgba(21, 87, 153, 0.12);
     }
     .header-inner {
       max-width: 1240px;
@@ -52,11 +52,33 @@
       gap: 16px;
       flex-wrap: wrap;
     }
+
+    /* LOGO 強制深色底框＋高對比，避免白字/透明圖看不見 */
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0f4c81 0%, #1d70b8 100%);
+      box-shadow: 0 4px 14px rgba(15, 76, 129, 0.22);
+    }
     .brand-logo img {
-      height: 44px;
+      height: 38px;
       width: auto;
       display: block;
     }
+    .brand-fallback {
+      display: none;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .brand-logo.is-fallback img { display: none; }
+    .brand-logo.is-fallback .brand-fallback { display: inline-block; }
+
     .nav-list {
       display: flex;
       align-items: center;
@@ -110,7 +132,6 @@
       color: var(--ocean-deep);
     }
 
-    /* 波浪分隔 */
     .wave-divider {
       display: block;
       width: 100%;
@@ -118,7 +139,7 @@
       margin-top: -1px;
     }
 
-    /* Hero 區（整合最新消息膠囊 + 4K 影片圓角框架） */
+    /* Hero 區 */
     .hero-section {
       background: linear-gradient(180deg, #ffffff 0%, var(--ocean-bg) 100%);
       padding: 36px 24px 20px;
@@ -198,7 +219,7 @@
       transform: translateX(-50%);
       display: flex;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       padding: 6px 14px;
       border-radius: var(--radius-pill);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
@@ -216,7 +237,7 @@
     }
     .ctrl-btn:hover { background: var(--ocean-bg); }
 
-    /* 雙欄活動輪播區（圓角海洋卡片） */
+    /* 雙欄活動輪播區 */
     .carousel-band {
       background: var(--ocean-light);
       padding: 48px 24px 56px;
@@ -255,6 +276,7 @@
       border-radius: 20px;
       overflow: hidden;
       aspect-ratio: 16 / 10;
+      background: #dceef7;
     }
     .slide-item {
       display: none;
@@ -273,7 +295,7 @@
       position: absolute;
       inset: auto 0 0;
       padding: 14px 18px;
-      background: linear-gradient(transparent, rgba(13, 43, 69, 0.85));
+      background: linear-gradient(transparent, rgba(13, 43, 69, 0.88));
       color: var(--white);
       font-weight: 600;
       font-size: 14px;
@@ -345,7 +367,6 @@
       overflow: hidden;
       box-shadow: var(--shadow-soft);
       margin-bottom: 24px;
-      transition: transform 0.6s ease, opacity 0.6s ease;
     }
     .pillar-card.alt { grid-template-columns: 1.35fr 1fr; }
     .pillar-card.alt .pillar-body { order: 2; }
@@ -376,8 +397,15 @@
     .pillar-card.alt .pillar-bar { background: var(--coral); }
     .pillar-media {
       min-height: 250px;
-      background-size: cover;
-      background-position: center;
+      overflow: hidden;
+      background: #dceef7;
+    }
+    .pillar-media img {
+      width: 100%;
+      height: 100%;
+      min-height: 250px;
+      object-fit: cover;
+      display: block;
     }
 
     /* 頁尾 */
@@ -395,7 +423,22 @@
       align-items: center;
       justify-content: space-between;
     }
-    .footer-inner img { height: 52px; background: var(--white); padding: 6px 12px; border-radius: 14px; }
+    .footer-logo-box {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: #0d3b6b;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .footer-logo-box img {
+      height: 48px;
+      width: auto;
+      display: block;
+    }
+    .footer-logo-box .brand-fallback { font-size: 16px; }
+    .footer-logo-box.is-fallback img { display: none; }
+    .footer-logo-box.is-fallback .brand-fallback { display: inline-block; }
 
     @media (max-width: 900px) {
       .dual-grid, .story-row, .story-row.reverse, .pillar-card, .pillar-card.alt {
@@ -409,8 +452,9 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand-logo" href="https://cfmar.nkust.edu.tw/">
+      <a class="brand-logo" href="https://cfmar.nkust.edu.tw/" id="headerLogo">
         <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/910595394.png" alt="海洋事務研究中心 Logo" />
+        <span class="brand-fallback">NKUST 海洋事務研究中心</span>
       </a>
       <nav>
         <ul class="nav-list">
@@ -567,11 +611,100 @@
           <h3>珊瑚礁保育</h3>
           <div class="pillar-bar"></div>
         </div>
-        <div class="pillar-media" style="background-image:url('https://cfmar.nkust.edu.tw/var/file/51/1051/img/2169/470509454.jpg')"></div>
+        <div class="pillar-media">
+          <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/2169/470509454.jpg" alt="珊瑚礁保育" />
+        </div>
       </div>
 
       <div class="pillar-card alt">
         <div class="pillar-body">
           <span class="pillar-num">02 / Safety</span>
           <h3>海域安全教育</h3>
-          <div class="pillar-
+          <div class="pillar-bar"></div>
+        </div>
+        <div class="pillar-media">
+          <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/2319/377985689.jpg" alt="海域安全教育" />
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-body">
+          <span class="pillar-num">03 / Literacy</span>
+          <h3>海洋素養教育</h3>
+          <div class="pillar-bar"></div>
+        </div>
+        <div class="pillar-media">
+          <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/2319/IMG_7829.jpg" alt="海洋素養教育" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-logo-box" href="https://cfmar.nkust.edu.tw/" id="footerLogo">
+        <img src="https://b048.nkust.edu.tw/var/file/51/1051/img/910595394.png" alt="Logo" />
+        <span class="brand-fallback">NKUST 海洋事務研究中心</span>
+      </a>
+      <div>
+        本網站著作權屬於國立高雄科技大學 海洋事務研究中心<br />
+        電話：07-6011000 分機31674<br />
+        地址：高雄市楠梓區卓越路2-1號產業創新園區A棟3樓
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 圖片載入失敗自動備援（防盜連 / 離線 / 逾時）
+    function attachImgFallback(img, label) {
+      const svgFallback = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#155799"/><stop offset="100%" stop-color="#4ea8de"/>
+          </linearGradient></defs>
+          <rect width="800" height="500" fill="url(#g)"/>
+          <path d="M0,360 Q200,310 400,360 T800,360 L800,500 L0,500 Z" fill="#bfe6f7" opacity="0.45"/>
+          <text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="32" font-weight="700">${label}</text>
+          <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#e6f5fc" font-family="Noto Sans TC, sans-serif" font-size="18">海洋事務研究中心</text>
+        </svg>`
+      );
+      img.addEventListener('error', () => {
+        if (img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = '1';
+        img.src = svgFallback;
+      });
+    }
+
+    document.querySelectorAll('img').forEach(img => {
+      attachImgFallback(img, img.alt || '海洋事務研究中心');
+    });
+
+    // Logo 若破圖或為透明白字，啟用文字備援
+    ['headerLogo', 'footerLogo'].forEach(id => {
+      const box = document.getElementById(id);
+      const img = box?.querySelector('img');
+      if (!box || !img) return;
+      img.addEventListener('error', () => box.classList.add('is-fallback'));
+    });
+
+    function cmdFrame(id, func) {
+      const el = document.getElementById(id);
+      if (el && el.contentWindow) {
+        el.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: '' }), '*');
+      }
+    }
+    function fullEl(id) {
+      const el = document.getElementById(id);
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+    const sliderState = { left: 0, right: 0 };
+    function stepSlide(key, delta) {
+      const card = document.querySelector(`[data-slider="${key}"]`);
+      const items = card.querySelectorAll('.slide-item');
+      sliderState[key] = (sliderState[key] + delta + items.length) % items.length;
+      items.forEach((el, i) => el.classList.toggle('active', i === sliderState[key]));
+    }
+  </script>
+</body>
+</html>
