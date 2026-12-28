@@ -53,39 +53,20 @@
       flex-wrap: wrap;
     }
 
-    /* LOGO：裁掉圖檔內建白框，只留地球徽章＋深藍底白字 */
+    /* LOGO 維持深藍膠囊底色＋原本完整圖片 */
     .brand-logo {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 7px 16px 7px 10px;
+      padding: 7px 18px;
       border-radius: 999px;
       background: #0f4c81;
       color: #ffffff !important;
       box-shadow: 0 4px 14px rgba(15, 76, 129, 0.25);
     }
-    .logo-crop {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      overflow: hidden;
-      flex: 0 0 38px;
-      background: #0f4c81;
-      position: relative;
-    }
-    .logo-crop img {
+    .brand-logo img {
       height: 38px;
       width: auto;
-      max-width: none;
       display: block;
-      transform: translateX(-18%);
-    }
-    .brand-text {
-      color: #ffffff !important;
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: 0.5px;
-      white-space: nowrap;
     }
 
     .nav-list {
@@ -455,23 +436,17 @@
     .footer-logo-box {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding: 10px 18px 10px 12px;
+      padding: 10px 20px;
       border-radius: 999px;
       background: #0d3b6b;
       border: 1px solid rgba(255, 255, 255, 0.3);
       color: #ffffff !important;
       font-weight: 800;
     }
-    .footer-logo-box .logo-crop {
-      width: 40px;
-      height: 40px;
-      flex: 0 0 40px;
-      background: #0d3b6b;
-    }
-    .footer-logo-box .logo-crop img {
-      height: 40px;
-      transform: translateX(-18%);
+    .footer-logo-box img {
+      height: 42px;
+      width: auto;
+      display: block;
     }
 
     @media (max-width: 900px) {
@@ -487,10 +462,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand-logo" href="https://cfmar.nkust.edu.tw/" id="headerLogo">
-        <span class="logo-crop">
-          <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/910595394.png" alt="海洋事務研究中心 Logo" />
-        </span>
-        <span class="brand-text">海洋事務研究中心</span>
+        <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/910595394.png" alt="海洋事務研究中心 Logo" />
       </a>
       <nav>
         <ul class="nav-list">
@@ -544,4 +516,246 @@
   </section>
 
   <svg class="wave-divider" viewBox="0 0 1440 80" preserveAspectRatio="none">
-    <path fill="#bfe6f7" d="M0,32 C320,90 640,0
+    <path fill="#bfe6f7" d="M0,32 C320,90 640,0 960,42 C1200,72 1340,20 1440,36 L1440,80 L0,80 Z"></path>
+  </svg>
+
+  <section class="carousel-band">
+    <div class="container">
+      <div class="section-heading">
+        <small>Highlights</small>
+        <h2>活動與報導焦點</h2>
+      </div>
+      <div class="dual-grid">
+        <div class="slider-card" data-slider="left">
+          <div class="slider-stage">
+            <a class="slide-item active" href="https://cfmar.nkust.edu.tw/app/index.php?Plugin=mobile&Action=mobileads&Lang=zh-tw&ad=7872">
+              <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/mobileadv_7872_8534729_53407.png" alt="種子教練模擬試教" />
+              <div class="slide-caption">種子教練模擬試教</div>
+            </a>
+            <a class="slide-item" href="https://cfmar.nkust.edu.tw/app/index.php?Plugin=mobile&Action=mobileads&Lang=zh-tw&ad=7755">
+              <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/mobileadv_7755_4126781_00282.jpg" alt="種子講師培訓營" />
+              <div class="slide-caption">2026藍海共學力：社教館與原民學校OSS推廣行動種子講師培訓營</div>
+            </a>
+            <a class="slide-item" href="https://cfmar.nkust.edu.tw/app/index.php?Plugin=mobile&Action=mobileads&Lang=zh-tw&ad=7754">
+              <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/mobileadv_7754_6161230_00186.jpg" alt="OSS原民學校入校教學" />
+              <div class="slide-caption">2026藍海共學力 海洋科學序列教材(OSS)原民學校入校教學</div>
+            </a>
+            <a class="slide-item" href="https://cfmar.nkust.edu.tw/app/index.php?Plugin=mobile&Action=mobileads&Lang=zh-tw&ad=7295">
+              <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/mobileadv_7295_9017398_98824.jpg" alt="CoralWatch工作坊" />
+              <div class="slide-caption">亞洲CoralWatch珊瑚礁保育親善大使基地課程發展國際工作坊</div>
+            </a>
+          </div>
+          <div class="slider-nav">
+            <button type="button" class="slider-btn" data-dir="-1">‹ 上一張</button>
+            <span class="slider-indicator">1 / 4</span>
+            <button type="button" class="slider-btn" data-dir="1">下一張 ›</button>
+          </div>
+        </div>
+
+        <div class="slider-card" data-slider="right">
+          <div class="slider-stage">
+            <a class="slide-item active" href="https://cfmar.nkust.edu.tw/app/index.php?Plugin=mobile&Action=mobileads&Lang=zh-tw&ad=7858">
+              <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/mobileadv_7858_8343978_46875.jpg" alt="發展思考設計" />
+              <div class="slide-caption">2026亞洲CoralWatch珊瑚礁保育 親善大使培訓工作坊 - 發展思考設計</div>
+            </a>
+            <a class="slide-item" href="https://cfmar.nkust.edu.tw/app/index.php?Plugin=mobile&Action=mobileads&Lang=zh-tw&ad=7859">
+              <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/mobileadv_7859_8230468_46857.jpg" alt="社區珊瑚保育展示" />
+              <div class="slide-caption">2026亞洲CoralWatch珊瑚礁保育 親善大使培訓工作坊 - 社區珊瑚保育展示</div>
+            </a>
+            <a class="slide-item" href="https://cfmar.nkust.edu.tw/app/index.php?Plugin=mobile&Action=mobileads&Lang=zh-tw&ad=7326">
+              <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/mobileadv_7326_5063804_00083.jpg" alt="越南海事大學交流" />
+              <div class="slide-caption">攜手越南海事大學共探海洋永續、學術交流與人才培育新契機</div>
+            </a>
+          </div>
+          <div class="slider-nav">
+            <button type="button" class="slider-btn" data-dir="-1">‹ 上一張</button>
+            <span class="slider-indicator">1 / 3</span>
+            <button type="button" class="slider-btn" data-dir="1">下一張 ›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story-band">
+    <div class="container">
+      <div class="story-row">
+        <div class="story-text">
+          <span>漁鄉．價值再造</span>
+          <h3>挖掘職人精神</h3>
+          <p>跟著鏡頭跨越港灣，<br />挖掘真實的漁村脈動與職人精神。</p>
+        </div>
+        <div class="video-box" id="wrap1">
+          <iframe id="vid1" src="https://www.youtube.com/embed/JOFHMxAPk8A?enablejsapi=1&autoplay=1&mute=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+          <div class="ctrl-bar">
+            <button type="button" class="ctrl-btn" data-vid="vid1" data-cmd="playVideo">播放</button>
+            <button type="button" class="ctrl-btn" data-vid="vid1" data-cmd="pauseVideo">暫停</button>
+            <button type="button" class="ctrl-btn" data-full="wrap1">全螢幕</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-row reverse">
+        <div class="story-text">
+          <span>產業．創新升級</span>
+          <h3>科技引航未來</h3>
+          <p>以科技為引航，<br />開創藍色經濟的嶄新未來。</p>
+        </div>
+        <div class="video-box" id="wrap2">
+          <iframe id="vid2" src="https://www.youtube.com/embed/_oPq6mskYrI?enablejsapi=1&autoplay=1&mute=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+          <div class="ctrl-bar">
+            <button type="button" class="ctrl-btn" data-vid="vid2" data-cmd="playVideo">播放</button>
+            <button type="button" class="ctrl-btn" data-vid="vid2" data-cmd="pauseVideo">暫停</button>
+            <button type="button" class="ctrl-btn" data-full="wrap2">全螢幕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pillars-band">
+    <div class="container">
+      <div class="pillar-card">
+        <div class="pillar-body">
+          <span class="pillar-num">01 / Reef</span>
+          <h3>珊瑚礁保育</h3>
+          <div class="pillar-bar"></div>
+        </div>
+        <div class="pillar-media">
+          <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/2169/470509454.jpg" alt="珊瑚礁保育" />
+        </div>
+      </div>
+
+      <div class="pillar-card alt">
+        <div class="pillar-body">
+          <span class="pillar-num">02 / Safety</span>
+          <h3>海域安全教育</h3>
+          <div class="pillar-bar"></div>
+        </div>
+        <div class="pillar-media">
+          <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/2319/377985689.jpg" alt="海域安全教育" />
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-body">
+          <span class="pillar-num">03 / Literacy</span>
+          <h3>海洋素養教育</h3>
+          <div class="pillar-bar"></div>
+        </div>
+        <div class="pillar-media">
+          <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/2319/IMG_7829.jpg" alt="海洋素養教育" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-logo-box" href="https://cfmar.nkust.edu.tw/" id="footerLogo">
+        <img src="https://cfmar.nkust.edu.tw/var/file/51/1051/img/910595394.png" alt="Logo" />
+      </a>
+      <div>
+        本網站著作權屬於國立高雄科技大學 海洋事務研究中心<br />
+        電話：07-6011000 分機31674<br />
+        地址：高雄市楠梓區卓越路2-1號產業創新園區A棟3樓
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. 圖片載入失敗自動替換為海洋主題 SVG（避免破圖/空白）
+    function makeSvgPlaceholder(title) {
+      const safe = String(title || '海洋事務研究中心').replace(/[<>&"]/g, '');
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f4c81"/>
+              <stop offset="100%" stop-color="#4ea8de"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="560" fill="url(#bg)"/>
+          <path d="M0,400 Q225,340 450,400 T900,400 L900,560 L0,560 Z" fill="#bfe6f7" opacity="0.35"/>
+          <circle cx="740" cy="120" r="54" fill="#ffffff" opacity="0.14"/>
+          <text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="34" font-weight="700">${safe}</text>
+          <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#e6f5fc" font-family="Noto Sans TC, sans-serif" font-size="20">國立高雄科技大學 海洋事務研究中心</text>
+        </svg>`
+      );
+    }
+
+    document.querySelectorAll('img').forEach(img => {
+      if (img.closest('.brand-logo') || img.closest('.footer-logo-box')) {
+        img.addEventListener('error', () => { img.style.display = 'none'; });
+        return;
+      }
+      img.addEventListener('error', () => {
+        if (img.dataset.replaced) return;
+        img.dataset.replaced = '1';
+        img.src = makeSvgPlaceholder(img.alt);
+      });
+    });
+
+    // 2. 導覽列下拉選單（支援點擊與觸控，避免按鍵無反應）
+    document.querySelectorAll('.nav-item').forEach(item => {
+      const menu = item.querySelector('.dropdown-menu');
+      const link = item.querySelector(':scope > a');
+      if (!menu || !link) return;
+      link.addEventListener('click', e => {
+        if (window.innerWidth <= 960 || link.getAttribute('href') === 'javascript:void(0)') {
+          e.preventDefault();
+          const isOpen = item.classList.contains('open');
+          document.querySelectorAll('.nav-item.open').forEach(n => n.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        }
+      });
+    });
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.nav-item')) {
+        document.querySelectorAll('.nav-item.open').forEach(n => n.classList.remove('open'));
+      }
+    });
+
+    // 3. 影片控制與全螢幕
+    document.querySelectorAll('.ctrl-btn[data-vid]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const frame = document.getElementById(btn.dataset.vid);
+        if (frame && frame.contentWindow) {
+          frame.contentWindow.postMessage(
+            JSON.stringify({ event: 'command', func: btn.dataset.cmd, args: '' }),
+            '*'
+          );
+        }
+      });
+    });
+    document.querySelectorAll('.ctrl-btn[data-full]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.full);
+        if (!el) return;
+        if (!document.fullscreenElement) el.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      });
+    });
+
+    // 4. 雙欄輪播按鍵（上一張 / 下一張 + 頁碼更新）
+    document.querySelectorAll('.slider-card').forEach(card => {
+      const items = Array.from(card.querySelectorAll('.slide-item'));
+      const indicator = card.querySelector('.slider-indicator');
+      let idx = 0;
+
+      function render(nextIdx) {
+        idx = (nextIdx + items.length) % items.length;
+        items.forEach((el, i) => el.classList.toggle('active', i === idx));
+        if (indicator) indicator.textContent = `${idx + 1} / ${items.length}`;
+      }
+
+      card.querySelectorAll('.slider-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dir = Number(btn.dataset.dir || 1);
+          render(idx + dir);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
